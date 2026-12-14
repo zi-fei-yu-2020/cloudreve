@@ -283,6 +283,8 @@ func initMasterRouter(dep dependency.Dep) *gin.Engine {
 		// User authentication
 		session := v4.Group("session")
 		{
+			session.POST("external/start", controllers.ExternalLoginStart)
+			session.POST("external/finish", controllers.ExternalLoginFinish)
 			token := session.Group("token")
 			// Token based authentication
 			{

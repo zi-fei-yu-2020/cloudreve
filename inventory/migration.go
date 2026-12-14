@@ -30,6 +30,21 @@ func needMigration(client *ent.Client, ctx context.Context, requiredDbVersion st
 	return c == 0
 }
 
+func ensureExternalIdentitySchema(ctx context.Context, client *ent.Client) error {
+	const marker = "db_version_external_identity_1"
+	count, err := client.Setting.Query().Where(setting.NameEQ(marker)).Count(ctx)
+	if err != nil {
+		return err
+	}
+	if count > 0 {
+		return nil
+	}
+	if err := client.Schema.Create(ctx); err != nil {
+		return err
+	}
+	return client.Setting.Create().SetName(marker).SetValue("installed").OnConflictColumns(setting.FieldName).DoNothing().Exec(ctx)
+}
+
 func migrate(l logging.Logger, client *ent.Client, ctx context.Context, kv cache.Driver, requiredDbVersion string) error {
 	l.Info("Start initializing database schema...")
 	l.Info("Creating basic table schema...")

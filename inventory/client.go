@@ -39,6 +39,11 @@ func InitializeDBClient(l logging.Logger,
 	} else {
 		l.Info("Database schema is up to date.")
 	}
+	// This fork adds a separate identity table without changing the upstream
+	// version. Ensure existing 4.14 installations receive that table too.
+	if err := ensureExternalIdentitySchema(ctx, client); err != nil {
+		return nil, fmt.Errorf("failed to initialize external identity schema: %w", err)
+	}
 
 	//createMockData(client, ctx)
 	return client, nil

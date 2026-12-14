@@ -1,0 +1,8 @@
+.git
+**/.git
+assets/node_modules
+assets/build
+application/statics/assets.zip
+dist
+data
+*.ini
