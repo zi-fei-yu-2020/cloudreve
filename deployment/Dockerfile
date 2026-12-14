@@ -7,6 +7,7 @@ COPY assets/ ./
 COPY deployment/frontend/SignIn.tsx src/component/Pages/Login/Signin/SignIn.tsx
 COPY deployment/frontend/ExternalCallback.tsx src/component/Pages/Login/Signin/ExternalCallback.tsx
 COPY deployment/frontend/router.tsx src/router/index.tsx
+COPY deployment/frontend/Photo.tsx src/component/Viewers/ImageViewer/react-photo-view/Photo.tsx
 RUN node -e "let fs=require('fs');let p=require('./package.json');p.version='4.14.0';fs.writeFileSync('package.json',JSON.stringify(p,null,2))" && \
     NODE_OPTIONS=--max-old-space-size=8192 yarn build
 
